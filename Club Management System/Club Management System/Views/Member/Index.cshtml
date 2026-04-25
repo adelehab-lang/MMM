@@ -1,0 +1,30 @@
+﻿@model List<Member>
+
+@{
+    ViewData["Title"] = "Members";
+}
+
+<h1>Members</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Phone Number</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var member in Model)
+        {
+            <tr>
+                <td>@member.Name</td>
+                <td>@member.Phone</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@member.Id" class="btn btn-primary">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@member.Id" class="btn btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
